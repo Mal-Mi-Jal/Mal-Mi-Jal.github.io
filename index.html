@@ -171,11 +171,14 @@
       <li>Kakao Local API search filtered by exact category match so only ramen shops come back; results are stored so nearby search needs no external call.</li>
       <li>JWT access / refresh tokens with Spring Security, and a global exception handler.</li>
       <li>JUnit 5 + Mockito boundary tests at ~40&nbsp;m / ~60&nbsp;m caught a missing-config bug the original 0&nbsp;m test missed.</li>
+      <li>Nearby search ran one query per shop for review counts and averages; one <code>IN (…) GROUP BY</code> aggregate cut it from <span class="num">61</span> to <span class="num">2</span> queries, measured with Hibernate statistics in a test.</li>
+      <li>After launch I re-read the code and fixed three more bugs, each reproduced by a failing test first: two servers' schedulers completing the same visit (conditional <code>UPDATE … WHERE status = 'PENDING'</code>, visit count <span class="num">2 → 1</span>), refresh tokens accepted as access tokens (token <code>type</code> claim), and a <code>@Transactional</code> self-invocation that committed half of a step (checked with real Spring beans on H2). <span class="num">19</span> tests, one PR per fix.</li>
       <li>Multi-stage Docker build deployed to Railway; secrets in environment variables.</li>
     </ul>
-    <p class="stack">Kotlin · Spring Boot · JPA · Spring Security · PostgreSQL · JWT · JavaScript · Docker · Railway · Vercel</p>
+    <p class="stack">Kotlin · Spring Boot · JPA · Spring Security · PostgreSQL · JWT · JUnit 5 · H2 · JavaScript · Docker · Railway · Vercel</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/Ramen">Backend code</a>
+      <a href="https://github.com/Mal-Mi-Jal/Ramen/pulls?q=is%3Apr+is%3Amerged">Fix PRs</a>
       <a href="https://github.com/Mal-Mi-Jal/Ramen-frontend">Frontend code &amp; overview</a>
     </div>
   </div>
@@ -200,6 +203,25 @@
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/quiet-consensus-poc">Code &amp; video</a>
       <a href="https://github.com/Mal-Mi-Jal/quiet-consensus-poc/blob/main/docs/research.md">Experiments</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <h3>AI live character demo</h3>
+    <div class="meta">2026 · personal</div>
+    <p>
+      A server for a simulated live stream where hundreds of bot viewers chat and an AI character decides whom to answer, and how.
+      It reuses the real-time room and fairness ideas from Quiet Consensus.
+    </p>
+    <ul>
+      <li>One scheduler drives the turns; chat is tidied inside a per-room lock.</li>
+      <li>A fairness rule (first-time fans and long-waiting messages first, gifts as a capped bonus) raised the share of rare chatters who get a voice reply from <span class="num">9.4%</span> to <span class="num">42.2%</span> versus a random pick (10 minutes, 300 bots).</li>
+      <li>Claude Haiku writes the lines, but code checks names, numbers and setting contradictions and falls back to a template; repeated sentence patterns fell from <span class="num">63%</span> to <span class="num">5%</span>.</li>
+      <li>Lost-gift and out-of-order message bugs were reproduced in tests before fixing.</li>
+    </ul>
+    <p class="stack">Java 21 · Spring Boot · WebSocket (STOMP) · Claude API · JUnit 5</p>
+    <div class="links">
+      <a href="https://github.com/Mal-Mi-Jal/ai-live-character-demo">Code</a>
     </div>
   </div>
 
