@@ -230,15 +230,21 @@
     <div class="meta">2026 · c0mpiled-17 Seoul hackathon · server, UI and Google integration</div>
     <p>
       Speak in a meeting and the agent edits the team's own Google Sheets and Docs in real time, with who-said-what attached to every change.
-      I owned the meeting server, the screen, the Google integration, latency measurement and deployment. The team repository is private.
+      I owned the meeting server, the screen, the Google integration, latency measurement and deployment. After the event we kept running a public demo and released the code as MIT open source.
     </p>
     <ul>
       <li>Writes to the original documents cell by cell and paragraph by paragraph; reset replays the changes in reverse, matching the pre-meeting backup on a real team document.</li>
       <li>Pre-syncing at startup cut the first Google sync from <span class="num">1849&nbsp;ms</span> to <span class="num">445&nbsp;ms</span> (Google API part only); an LLM warm-up cut the first reply from 3.5–8&nbsp;s to <span class="num">1.2&nbsp;s</span>.</li>
       <li>A per-stage latency tool showed that about 5&nbsp;s of an 8&nbsp;s speech-to-screen delay was queue wait; the 2.5&nbsp;s goal was not met.</li>
-      <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 9 pull requests, 6 merged after review.</li>
+      <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 6 pull requests merged after review on the day.</li>
+      <li>After the hackathon, 11 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
     </ul>
     <p class="stack">Python · FastAPI · WebSocket · React · TypeScript · Claude API · Google Sheets / Docs API · Docker · Railway</p>
+    <div class="links">
+      <a href="https://lostai.kinetriclabs.com">Live demo</a>
+      <a href="https://www.youtube.com/watch?v=ZvvZQz3c9ig">Video</a>
+      <a href="https://github.com/kinetric-labs/LostAI">Code</a>
+    </div>
   </div>
 </section>
 
