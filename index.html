@@ -101,7 +101,8 @@
     I build LLM systems and the backend services around them. I like finding exactly where a small model
     fails, measuring it, and fixing it with design instead of a bigger model — a local vision + RAG pipeline,
     a LangGraph research agent, a Kotlin / Spring Boot review service, and a real-time group decision service in Java.
-    At a hackathon I owned the server and Google Docs integration for a team of four. Looking for backend and AI engineer roles.
+    At a hackathon I owned the server and Google Docs integration for a team of four, and kept running and fixing the public demo afterwards.
+    Most recently I built an internal-docs AI assistant that answers only from documents each department may see. Looking for backend and AI engineer roles.
   </p>
   <nav class="links">
     <a href="mailto:gom15465@gmail.com">Email</a>
@@ -111,6 +112,52 @@
 
 <section>
   <h2>Projects</h2>
+
+  <div class="item">
+    <h3>LostAI — meeting agent (hackathon, team of 4)</h3>
+    <div class="meta">2026 · c0mpiled-17 Seoul hackathon · server, UI and Google integration</div>
+    <p>
+      Speak in a meeting and the agent edits the team's own Google Sheets and Docs in real time, with who-said-what attached to every change.
+      I owned the meeting server, the screen, the Google integration, latency measurement and deployment. After the event we kept running a public demo and released the code as MIT open source.
+    </p>
+    <ul>
+      <li>Writes to the original documents cell by cell and paragraph by paragraph; reset replays the changes in reverse, matching the pre-meeting backup on a real team document.</li>
+      <li>Pre-syncing at startup cut the first Google sync from <span class="num">1849&nbsp;ms</span> to <span class="num">445&nbsp;ms</span> (Google API part only); an LLM warm-up cut the first reply from 3.5–8&nbsp;s to <span class="num">1.2&nbsp;s</span>.</li>
+      <li>A per-stage latency tool showed that about 5&nbsp;s of an 8&nbsp;s speech-to-screen delay was queue wait; the 2.5&nbsp;s goal was not met.</li>
+      <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 6 pull requests merged after review on the day.</li>
+      <li>After the hackathon, 11 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
+    </ul>
+    <p class="stack">Python · FastAPI · WebSocket · React · TypeScript · Claude API · Google Sheets / Docs API · Docker · Railway</p>
+    <div class="links">
+      <a href="https://lostai.kinetriclabs.com">Live demo</a>
+      <a href="https://www.youtube.com/watch?v=ZvvZQz3c9ig">Video</a>
+      <a href="https://github.com/kinetric-labs/LostAI">Code</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <h3>Internal docs AI assistant</h3>
+    <div class="meta">2026 · personal · end to end</div>
+    <p>
+      An internal-document RAG service for a fictional company: an employee only gets answers from documents their department may see,
+      every answer cites its source, and if the documents do not say, it says so instead of guessing.
+      The answer model runs locally, so documents never leave the machine and each question costs nothing.
+    </p>
+    <ul>
+      <li>On 30 held-out questions run exactly once at the end (code refuses a second run): retrieval recall@5 <span class="num">100%</span>, answers correct <span class="num">77%</span> by human review, "I don't know" correct <span class="num">8/8</span>, permission leaks <span class="num">0</span>.</li>
+      <li>Permissions are enforced in the search SQL itself, before ranking, so the LLM only ever sees allowed chunks; department and role are read from the database on every request.</li>
+      <li>The answer cache key includes the department and document versions, so one team's cached answer can never reach another; a test fails if the department is removed from the key.</li>
+      <li>Code checks every citation number and every number in the answer against the cited text, and drops answers that fail. Below a similarity threshold the LLM is not called at all.</li>
+      <li>While recording the demo in a real browser I found that login was blocked by CORS on the Docker Compose setup; fixed it and added a regression test. 107 backend + 41 frontend tests.</li>
+    </ul>
+    <img class="shot" src="media/ax-doc-assistant.gif" alt="Demo: the same travel question gets 120,000 won for sales and 80,000 won for development; other teams' documents and unknown questions return not found; repeated question is served from cache; admin dashboard" loading="lazy">
+    <p class="caption">Real run with Docker Compose and a local 7B model (p50 744 ms on an RTX 3060 Ti).</p>
+    <p class="stack">Java 21 · Spring Boot 4 · Spring AI · PostgreSQL + pgvector · Redis · React + TypeScript · Ollama · Docker Compose</p>
+    <div class="links">
+      <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant/blob/main/docs/media/demo.mp4">Video</a>
+      <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant">Code</a>
+    </div>
+  </div>
 
   <div class="item">
     <h3>Ramen Vision Bot</h3>
@@ -225,27 +272,6 @@
     </div>
   </div>
 
-  <div class="item">
-    <h3>LostAI — meeting agent (hackathon, team of 4)</h3>
-    <div class="meta">2026 · c0mpiled-17 Seoul hackathon · server, UI and Google integration</div>
-    <p>
-      Speak in a meeting and the agent edits the team's own Google Sheets and Docs in real time, with who-said-what attached to every change.
-      I owned the meeting server, the screen, the Google integration, latency measurement and deployment. After the event we kept running a public demo and released the code as MIT open source.
-    </p>
-    <ul>
-      <li>Writes to the original documents cell by cell and paragraph by paragraph; reset replays the changes in reverse, matching the pre-meeting backup on a real team document.</li>
-      <li>Pre-syncing at startup cut the first Google sync from <span class="num">1849&nbsp;ms</span> to <span class="num">445&nbsp;ms</span> (Google API part only); an LLM warm-up cut the first reply from 3.5–8&nbsp;s to <span class="num">1.2&nbsp;s</span>.</li>
-      <li>A per-stage latency tool showed that about 5&nbsp;s of an 8&nbsp;s speech-to-screen delay was queue wait; the 2.5&nbsp;s goal was not met.</li>
-      <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 6 pull requests merged after review on the day.</li>
-      <li>After the hackathon, 11 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
-    </ul>
-    <p class="stack">Python · FastAPI · WebSocket · React · TypeScript · Claude API · Google Sheets / Docs API · Docker · Railway</p>
-    <div class="links">
-      <a href="https://lostai.kinetriclabs.com">Live demo</a>
-      <a href="https://www.youtube.com/watch?v=ZvvZQz3c9ig">Video</a>
-      <a href="https://github.com/kinetric-labs/LostAI">Code</a>
-    </div>
-  </div>
 </section>
 
 <section>
