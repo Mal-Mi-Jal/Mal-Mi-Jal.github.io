@@ -125,7 +125,7 @@
       <li>Pre-syncing at startup cut the first Google sync from <span class="num">1849&nbsp;ms</span> to <span class="num">445&nbsp;ms</span> (Google API part only); an LLM warm-up cut the first reply from 3.5–8&nbsp;s to <span class="num">1.2&nbsp;s</span>.</li>
       <li>A per-stage latency tool showed that about 5&nbsp;s of an 8&nbsp;s speech-to-screen delay was queue wait; the 2.5&nbsp;s goal was not met.</li>
       <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 6 pull requests merged after review on the day.</li>
-      <li>After the hackathon, 11 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
+      <li>After the hackathon, 12 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
     </ul>
     <p class="stack">Python · FastAPI · WebSocket · React · TypeScript · Claude API · Google Sheets / Docs API · Docker · Railway</p>
     <div class="links">
@@ -156,6 +156,27 @@
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant#시연-영상">Video</a>
       <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant">Code</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <h3>Code Court — a learning web game</h3>
+    <div class="meta">2026 · personal · live</div>
+    <p>
+      A courtroom game for learning Java and Python pitfalls: a witness makes a confident but wrong claim about code,
+      and the player objects with real execution results. 45 cases in 9 chapters, in Korean, playable in the browser without sign-up.
+    </p>
+    <ul>
+      <li>The cases were written with an AI coding tool, so correctness is checked by running them: all <span class="num">187</span> execution results shown in the game are re-run on JDK 21 and Python 3.14 in CI on every push.</li>
+      <li>A case validator and a headless auto-player check that every case can be solved before it ships.</li>
+      <li>On launch day only 1 of 9 starts of the first case was solved. I added a guide for the first testimony, clearer hints, and anonymous per-step events to see where players stop.</li>
+      <li>Nov 13 – Dec 9: <span class="num">132</span> app visits, <span class="num">110</span> starts of the first case, <span class="num">29</span> solved.</li>
+    </ul>
+    <img class="shot" src="media/code-court.jpg" alt="Code Court screen: the player raises an objection in a noir courtroom" loading="lazy">
+    <p class="stack">JavaScript · PWA · Node.js · GitHub Actions · GitHub Pages · GoatCounter</p>
+    <div class="links">
+      <a href="https://mal-mi-jal.github.io/code-court-app/">Play</a>
+      <a href="https://github.com/Mal-Mi-Jal/code-court-app">Code</a>
     </div>
   </div>
 
@@ -262,7 +283,7 @@
     </p>
     <ul>
       <li>One scheduler drives the turns; chat is tidied inside a per-room lock.</li>
-      <li>A fairness rule (first-time fans and long-waiting messages first, gifts as a capped bonus) raised the share of rare chatters who get a voice reply from <span class="num">9.4%</span> to <span class="num">42.2%</span> versus a random pick (10 minutes, 300 bots).</li>
+      <li>A fairness rule (first-time fans and long-waiting messages first, gifts as a capped bonus) raised the share of rare chatters who get a voice reply to <span class="num">34.4%</span>, from <span class="num">12.5%</span> with a random pick (10 minutes, 300 bots, re-measured Nov 23).</li>
       <li>Claude Haiku writes the lines, but code checks names, numbers and setting contradictions and falls back to a template; repeated sentence patterns fell from <span class="num">63%</span> to <span class="num">5%</span>.</li>
       <li>Lost-gift and out-of-order message bugs were reproduced in tests before fixing.</li>
     </ul>
