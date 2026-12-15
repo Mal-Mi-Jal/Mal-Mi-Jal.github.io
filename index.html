@@ -189,7 +189,7 @@
       <li>Permissions are enforced in the search SQL itself, before ranking, so the LLM only ever sees allowed chunks; department and role are read from the database on every request.</li>
       <li>The answer cache key includes the department and document versions, so one team's cached answer can never reach another; a test fails if the department is removed from the key.</li>
       <li>Code checks every citation number and every number in the answer against the cited text, and drops answers that fail. Below a similarity threshold the LLM is not called at all.</li>
-      <li>While recording the demo in a real browser I found that login was blocked by CORS on the Docker Compose setup; fixed it and added a regression test. 107 backend + 41 frontend tests.</li>
+      <li>While recording the demo in a real browser I found that login was blocked by CORS on the Docker Compose setup; fixed it and added a regression test. 107 backend + 42 frontend tests.</li>
     </ul>
     <img class="shot" src="media/ax-doc-assistant.gif" alt="Demo: the same travel question gets 120,000 won for sales and 80,000 won for development; other teams' documents and unknown questions return not found; repeated question is served from cache; admin dashboard" loading="lazy">
     <p class="caption">Real run with Docker Compose and a local 7B model (p50 744 ms on an RTX 3060 Ti).</p>
