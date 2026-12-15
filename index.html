@@ -7,89 +7,128 @@
 <meta name="description" content="Kim Tae Woo — AI engineer and backend developer. Local vision + RAG, LangGraph agents, Kotlin/Spring Boot services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
+  /* Measurement notebook: cool paper, ink, and a blue pen that corrects the numbers. */
   :root {
-    --bg: #f6f5f1;
-    --text: #1b1c1a;
-    --muted: #5f625c;
-    --line: #dcdad3;
-    --accent: #b8452a;
-    --chip: #ebe9e2;
+    --paper: #f5f7f8;
+    --ink: #16202a;
+    --graphite: #58636d;
+    --rule: #d3dae0;
+    --pen: #1d4ed0;
+    --pen-soft: #dfe6fb;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151614;
-      --text: #ecebe6;
-      --muted: #a3a59e;
-      --line: #2f312d;
-      --accent: #e0805f;
-      --chip: #22241f;
+      --paper: #11171d;
+      --ink: #e5e9ed;
+      --graphite: #98a3ad;
+      --rule: #27323c;
+      --pen: #86a6ff;
+      --pen-soft: #1c2a4a;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variation-settings: "wdth" 100;
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.62;
+    font-variant-numeric: tabular-nums;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  a:hover { color: var(--pen); }
+  a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+  code { font-size: 0.92em; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  header { padding: 96px 0 72px; }
+  header { padding: 104px 0 64px; }
   h1 {
-    font-size: clamp(56px, 13vw, 112px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    font-weight: 800;
-    margin: 0 0 28px;
+    font-size: clamp(54px, 12.5vw, 118px);
+    line-height: 0.9;
+    font-weight: 820;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.035em;
+    margin: 0 0 32px;
   }
-  .intro { max-width: 34em; margin: 0 0 20px; }
-  .links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .intro { max-width: 36em; margin: 0 0 22px; }
+  .links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 16px; }
 
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section { padding: 48px 0 24px; border-top: 1px solid var(--rule); }
   h2 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 28px;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 750;
+    font-variation-settings: "wdth" 115;
+    letter-spacing: -0.015em;
+    margin: 0 0 36px;
   }
-  .item { margin-bottom: 44px; }
-  .item:last-child { margin-bottom: 0; }
-  .item h3 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-  .meta { color: var(--muted); font-size: 15px; margin: 2px 0 12px; }
-  .item p { margin: 0 0 12px; }
-  ul { margin: 0 0 14px; padding-left: 20px; }
-  li { margin-bottom: 6px; }
-  li::marker { color: var(--accent); }
-  .num { font-weight: 600; }
-  .stack {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 13px;
-    color: var(--muted);
-    margin: 0 0 10px;
+  .item { margin-bottom: 64px; }
+  .item:last-child { margin-bottom: 24px; }
+  .item h3 {
+    font-size: 23px;
+    line-height: 1.25;
+    font-weight: 680;
+    font-variation-settings: "wdth" 108;
+    letter-spacing: -0.01em;
+    margin: 0;
   }
-  .item .links { font-size: 15px; gap: 16px; }
-  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 4px 0 6px; }
-  .caption { color: var(--muted); font-size: 14px; margin: 0 0 14px !important; }
+  .meta { color: var(--graphite); font-size: 15px; margin: 4px 0 14px; }
 
-  .grid { display: grid; grid-template-columns: 140px 1fr; gap: 10px 24px; }
-  .grid dt { color: var(--muted); font-size: 15px; }
+  /* The one bold element: each project's key number, corrected in pen. */
+  .measure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 0 0 18px !important;
+    padding: 12px 0 12px 16px;
+    border-left: 3px solid var(--pen);
+  }
+  .measure s, .measure b {
+    font-size: 34px;
+    line-height: 1;
+    font-variation-settings: "wdth" 80;
+    letter-spacing: -0.01em;
+  }
+  .measure s {
+    font-weight: 450;
+    color: var(--graphite);
+    text-decoration-color: var(--pen);
+    text-decoration-thickness: 3px;
+  }
+  .measure b { font-weight: 760; color: var(--pen); }
+  .measure .what { flex-basis: 100%; font-size: 15px; color: var(--graphite); }
+
+  .item p { margin: 0 0 12px; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--graphite); }
+  .num { font-weight: 640; }
+  .stack { color: var(--graphite); font-size: 15px; margin: 0 0 10px; }
+  .item .links { font-size: 16px; gap: 18px; align-items: baseline; }
+  .item .links .meta { margin: 0; }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; margin: 6px 0 8px; }
+  .caption { color: var(--graphite); font-size: 14px; margin: 0 0 14px !important; }
+
+  .grid { display: grid; grid-template-columns: 140px 1fr; gap: 12px 24px; margin: 0 0 24px; }
+  .grid dt { color: var(--graphite); font-size: 15px; padding-top: 1px; }
   .grid dd { margin: 0; }
   @media (max-width: 560px) {
-    header { padding: 64px 0 48px; }
+    body { font-size: 16px; }
+    header { padding: 64px 0 44px; }
+    h2 { font-size: 26px; }
+    .measure s, .measure b { font-size: 28px; }
     .grid { grid-template-columns: 1fr; gap: 2px; }
     .grid dd { margin-bottom: 12px; }
   }
 
-  footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer { padding: 36px 0 64px; border-top: 1px solid var(--rule); color: var(--graphite); font-size: 15px; }
 </style>
 </head>
 <body>
@@ -114,8 +153,9 @@
   <h2>Projects</h2>
 
   <div class="item">
-    <h3>LostAI — meeting agent (hackathon, team of 4)</h3>
-    <div class="meta">2026 · c0mpiled-17 Seoul hackathon · server, UI and Google integration</div>
+    <h3>LostAI, a meeting agent (hackathon, team of 4)</h3>
+    <div class="meta">2026, c0mpiled-17 Seoul hackathon. I owned the server, UI and Google integration.</div>
+    <p class="measure"><s><span class="sr">was </span>1849&nbsp;ms</s> <b>445&nbsp;ms</b> <span class="what">first Google sync after pre-syncing at startup</span></p>
     <p>
       Speak in a meeting and the agent edits the team's own Google Sheets and Docs in real time, with who-said-what attached to every change.
       I owned the meeting server, the screen, the Google integration, latency measurement and deployment. After the event we kept running a public demo and released the code as MIT open source.
@@ -127,7 +167,7 @@
       <li>Worked within team rules agreed before coding (owned folders, notify before editing others' code, per-person progress notes); 6 pull requests merged after review on the day.</li>
       <li>After the hackathon, 12 more merged pull requests while running the public demo: per-person Google sign-in with the Drive file picker instead of one shared server account, a self-found hole where same-name participants shared a login, owner approval before switching to someone else's document, and a move to the team domain with redirects from the old address. Tests grew from <span class="num">107</span> to <span class="num">151</span>, and deliberately injected bugs were checked to fail them.</li>
     </ul>
-    <p class="stack">Python · FastAPI · WebSocket · React · TypeScript · Claude API · Google Sheets / Docs API · Docker · Railway</p>
+    <p class="stack">Built with Python, FastAPI, WebSocket, React, TypeScript, Claude API, Google Sheets / Docs API, Docker, Railway</p>
     <div class="links">
       <a href="https://lostai.kinetriclabs.com">Live demo</a>
       <a href="https://www.youtube.com/watch?v=ZvvZQz3c9ig">Video</a>
@@ -137,7 +177,8 @@
 
   <div class="item">
     <h3>Internal docs AI assistant</h3>
-    <div class="meta">2026 · personal · end to end</div>
+    <div class="meta">2026, personal project, built end to end</div>
+    <p class="measure"><b>0</b> <span class="what">permission leaks on 30 held-out questions, run once</span></p>
     <p>
       An internal-document RAG service for a fictional company: an employee only gets answers from documents their department may see,
       every answer cites its source, and if the documents do not say, it says so instead of guessing.
@@ -152,7 +193,7 @@
     </ul>
     <img class="shot" src="media/ax-doc-assistant.gif" alt="Demo: the same travel question gets 120,000 won for sales and 80,000 won for development; other teams' documents and unknown questions return not found; repeated question is served from cache; admin dashboard" loading="lazy">
     <p class="caption">Real run with Docker Compose and a local 7B model (p50 744 ms on an RTX 3060 Ti).</p>
-    <p class="stack">Java 21 · Spring Boot 4 · Spring AI · PostgreSQL + pgvector · Redis · React + TypeScript · Ollama · Docker Compose</p>
+    <p class="stack">Built with Java 21, Spring Boot 4, Spring AI, PostgreSQL + pgvector, Redis, React + TypeScript, Ollama, Docker Compose</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant#시연-영상">Video</a>
       <a href="https://github.com/Mal-Mi-Jal/ax-doc-assistant">Code</a>
@@ -160,8 +201,9 @@
   </div>
 
   <div class="item">
-    <h3>Code Court — a learning web game</h3>
-    <div class="meta">2026 · personal · live</div>
+    <h3>Code Court, a learning web game</h3>
+    <div class="meta">2026, personal project, live</div>
+    <p class="measure"><b>187</b> <span class="what">execution results re-run on real JDK and Python in CI</span></p>
     <p>
       A courtroom game for learning Java and Python pitfalls: a witness makes a confident but wrong claim about code,
       and the player objects with real execution results. 45 cases in 9 chapters, in Korean, playable in the browser without sign-up.
@@ -173,7 +215,7 @@
       <li>Nov 13 – Dec 9: <span class="num">132</span> app visits, <span class="num">110</span> starts of the first case, <span class="num">29</span> solved.</li>
     </ul>
     <img class="shot" src="media/code-court.jpg" alt="Code Court screen: the player raises an objection in a noir courtroom" loading="lazy">
-    <p class="stack">JavaScript · PWA · Node.js · GitHub Actions · GitHub Pages · GoatCounter</p>
+    <p class="stack">Built with JavaScript, PWA, Node.js, GitHub Actions, GitHub Pages, GoatCounter</p>
     <div class="links">
       <a href="https://mal-mi-jal.github.io/code-court-app/">Play</a>
       <a href="https://github.com/Mal-Mi-Jal/code-court-app">Code</a>
@@ -182,7 +224,8 @@
 
   <div class="item">
     <h3>Ramen Vision Bot</h3>
-    <div class="meta">2026 · personal</div>
+    <div class="meta">2026, personal project</div>
+    <p class="measure"><s><span class="sr">was </span>28%</s> <b>60%</b> <span class="what">correct on 25 held-out photos, VLM alone vs full pipeline</span></p>
     <p>
       Classifies the style of ramen from a photo and explains the answer with sources, running entirely on one 8&nbsp;GB GPU.
       A 7B vision model alone kept inventing styles, so I split the task: the VLM only describes what it sees,
@@ -197,7 +240,7 @@
     </ul>
     <img class="shot" src="media/ramen-vision-bot.gif" alt="Demo: an aburasoba photo is uploaded, analyzed locally in about 14 seconds, and the bot answers with the style, what it saw, how to tell, origin, and sources" loading="lazy">
     <p class="caption">Real run on my PC: upload → local analysis (14 s) → style with sourced explanation.</p>
-    <p class="stack">Python · Ollama (qwen2.5vl:7b, 4-bit) · bge-m3 · Chroma · FastAPI</p>
+    <p class="stack">Built with Python, Ollama (qwen2.5vl:7b, 4-bit), bge-m3, Chroma, FastAPI</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/ramen-vision-bot">Code</a>
       <a href="https://github.com/Mal-Mi-Jal/ramen-vision-bot/blob/main/docs/experiments.md">Experiments</a>
@@ -206,7 +249,8 @@
 
   <div class="item">
     <h3>AI Research Agent</h3>
-    <div class="meta">2026 · personal</div>
+    <div class="meta">2026, personal project</div>
+    <p class="measure"><s><span class="sr">was </span>0.928</s> <b>0.572</b> <span class="what">similarity of two different questions that used to share a cache entry</span></p>
     <p>
       A LangGraph agent that researches a topic and writes a report citing original sources
       (search → relevance check → outline → evidence retrieval → writing), served three ways: REST API, MCP server, and a daily n8n workflow.
@@ -219,17 +263,18 @@
     </ul>
     <img class="shot" src="media/ai-research-agent.gif" alt="Demo: a topic is sent to POST /research and the agent returns a Korean report with numbered citations and a source list" loading="lazy">
     <p class="caption">Real run of the deployed configuration: <code>POST /research</code> → report with numbered citations; the last frames show the same response rendered as Markdown.</p>
-    <p class="stack">Python · LangGraph · Claude · Tavily · Chroma · MCP · n8n · Docker · Render</p>
+    <p class="stack">Built with Python, LangGraph, Claude, Tavily, Chroma, MCP, n8n, Docker, Render</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/Ai-research-agent">Code</a>
       <a href="https://ai-research-agent-ctjj.onrender.com/docs">Live API</a>
-      <span class="meta" style="margin:0">(free tier — may take a minute to wake up)</span>
+      <span class="meta" style="margin:0">(free tier, may take a minute to wake up)</span>
     </div>
   </div>
 
   <div class="item">
     <h3>RamenLog</h3>
-    <div class="meta">2025 – 2026 · personal, backend and frontend</div>
+    <div class="meta">2025 – 2026, personal project, backend and frontend</div>
+    <p class="measure"><s><span class="sr">was </span>61</s> <b>2</b> <span class="what">SQL queries for one nearby-shops request</span></p>
     <p>
       A ramen review service where you can only review a shop you actually visited:
       the app verifies the visit by GPS radius and time spent inside it.
@@ -243,7 +288,7 @@
       <li>After launch I re-read the code and fixed three more bugs, each reproduced by a failing test first: two servers' schedulers completing the same visit (conditional <code>UPDATE … WHERE status = 'PENDING'</code>, visit count <span class="num">2 → 1</span>), refresh tokens accepted as access tokens (token <code>type</code> claim), and a <code>@Transactional</code> self-invocation that committed half of a step (checked with real Spring beans on H2). <span class="num">19</span> tests, one PR per fix.</li>
       <li>Multi-stage Docker build deployed to Railway; secrets in environment variables.</li>
     </ul>
-    <p class="stack">Kotlin · Spring Boot · JPA · Spring Security · PostgreSQL · JWT · JUnit 5 · H2 · JavaScript · Docker · Railway · Vercel</p>
+    <p class="stack">Built with Kotlin, Spring Boot, JPA, Spring Security, PostgreSQL, JWT, JUnit 5, H2, JavaScript, Docker, Railway, Vercel</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/Ramen">Backend code</a>
       <a href="https://github.com/Mal-Mi-Jal/Ramen/pulls?q=is%3Apr+is%3Amerged">Fix PRs</a>
@@ -253,7 +298,8 @@
 
   <div class="item">
     <h3>Quiet Consensus</h3>
-    <div class="meta">2026 · personal</div>
+    <div class="meta">2026, personal project</div>
+    <p class="measure"><s><span class="sr">baseline </span>29.1%</s> <b>34.3%</b> <span class="what">satisfaction of the least-satisfied person, one person decides vs fair rule</span></p>
     <p>
       A real-time group decision service: everyone enters their conditions privately on their phone (budget, food likes and dislikes, allergies),
       and a shared screen finds the option that leaves nobody far behind. The LLM only translates and words questions; plain Java code decides.
@@ -267,7 +313,7 @@
     </ul>
     <img class="shot" src="media/quiet-consensus.gif" alt="Demo at 2x speed: a shared screen and three phones; conditions entered privately, cards rated per phone, a veto, the AI mediator asks one person and candidates grow from 13 to 18, the host confirms, and an anonymous allergy check appears" loading="lazy">
     <p class="caption">Recorded at 2× with a shared screen and three phones, without an API key (the mediator uses its built-in sentence). Full 84-second video in the README.</p>
-    <p class="stack">Java 21 · Spring Boot · WebSocket (STOMP) · Claude API · JUnit 5</p>
+    <p class="stack">Built with Java 21, Spring Boot, WebSocket (STOMP), Claude API, JUnit 5</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/quiet-consensus-poc">Code &amp; video</a>
       <a href="https://github.com/Mal-Mi-Jal/quiet-consensus-poc/blob/main/docs/research.md">Experiments</a>
@@ -276,7 +322,8 @@
 
   <div class="item">
     <h3>AI live character demo</h3>
-    <div class="meta">2026 · personal</div>
+    <div class="meta">2026, personal project</div>
+    <p class="measure"><s><span class="sr">baseline </span>12.5%</s> <b>34.4%</b> <span class="what">rare chatters who get a voice reply, random pick vs fairness rule</span></p>
     <p>
       A server for a simulated live stream where hundreds of bot viewers chat and an AI character decides whom to answer, and how.
       It reuses the real-time room and fairness ideas from Quiet Consensus.
@@ -287,7 +334,7 @@
       <li>Claude Haiku writes the lines, but code checks names, numbers and setting contradictions and falls back to a template; repeated sentence patterns fell from <span class="num">63%</span> to <span class="num">5%</span>.</li>
       <li>Lost-gift and out-of-order message bugs were reproduced in tests before fixing.</li>
     </ul>
-    <p class="stack">Java 21 · Spring Boot · WebSocket (STOMP) · Claude API · JUnit 5</p>
+    <p class="stack">Built with Java 21, Spring Boot, WebSocket (STOMP), Claude API, JUnit 5</p>
     <div class="links">
       <a href="https://github.com/Mal-Mi-Jal/ai-live-character-demo">Code</a>
     </div>
@@ -299,11 +346,11 @@
   <h2>Education &amp; training</h2>
   <div class="item">
     <h3>Super Coding</h3>
-    <div class="meta">Sep 2025 – Jun 2026 · backend development bootcamp (ended early when the provider stopped the course)</div>
+    <div class="meta">Sep 2025 – Jun 2026, backend development bootcamp (ended early when the provider stopped the course)</div>
   </div>
   <div class="item">
     <h3>Sangmyung University</h3>
-    <div class="meta">Mar 2019 – Feb 2023 · withdrew</div>
+    <div class="meta">Mar 2019 – Feb 2023, withdrew</div>
   </div>
 </section>
 
@@ -311,15 +358,16 @@
   <h2>Toolkit</h2>
   <dl class="grid">
     <dt>AI / LLM</dt><dd>LangGraph, RAG, hybrid retrieval, structured output, MCP, local LLM/VLM with Ollama, evaluation (held-out sets, retrieval recall)</dd>
-    <dt>Backend</dt><dd>Java, Kotlin, Spring Boot, JPA, Spring Security, JWT, WebSocket (STOMP), FastAPI</dd>
-    <dt>Data</dt><dd>PostgreSQL, Chroma, embeddings (bge-m3, sentence-transformers)</dd>
-    <dt>Infra</dt><dd>Docker, Railway, Render, Vercel, n8n</dd>
-    <dt>Testing</dt><dd>JUnit 5, Mockito</dd>
+    <dt>Backend</dt><dd>Java, Kotlin, Spring Boot, Spring AI, JPA, Spring Security, JWT, WebSocket (STOMP), FastAPI</dd>
+    <dt>Frontend</dt><dd>React, TypeScript, Vite, JavaScript</dd>
+    <dt>Data</dt><dd>PostgreSQL + pgvector, Redis, Flyway, Chroma, embeddings (bge-m3, sentence-transformers)</dd>
+    <dt>Infra</dt><dd>Docker, Docker Compose, nginx, Railway, Render, Vercel, GitHub Actions, n8n</dd>
+    <dt>Testing</dt><dd>JUnit 5, Mockito, Testcontainers, Vitest</dd>
   </dl>
 </section>
 
 <footer>
-  <div>Kim Tae Woo · <a href="mailto:gom15465@gmail.com">gom15465@gmail.com</a></div>
+  <div>Kim Tae Woo, <a href="mailto:gom15465@gmail.com">gom15465@gmail.com</a></div>
 </footer>
 
 </div>
